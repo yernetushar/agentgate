@@ -36,7 +36,7 @@ public class ClaimTools {
         String text = switch (decision) {
             case "ALLOW" -> "approved";
             case "APPROVAL" -> "waiting for manager approval";
-            default -> "blocked (ask a manager to check the audit trail)";
+            default -> "blocked: " + gate.lastReason(claimId);
         };
         results.add("Claim " + claimId + " is " + text + ".");
         return decision;
@@ -60,3 +60,4 @@ public class ClaimTools {
         return docs.stream().map(Document::getText).collect(Collectors.joining("\n\n"));
     }
 }
+

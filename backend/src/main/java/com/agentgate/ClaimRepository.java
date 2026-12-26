@@ -11,4 +11,7 @@ public interface ClaimRepository extends JpaRepository<Claim, Long> {
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     List<Claim> findByCustomerIdOrderById(String customerId);
+
+    @Query(value = "select nextval('claim_ids')", nativeQuery = true)
+    long nextId();
 }

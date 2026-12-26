@@ -13,6 +13,7 @@ public class Claim {
     public boolean documentsComplete;
     public String status = "PENDING";
     public Instant decidedAt;
+    public String createdBy;
 
     protected Claim() {}
 

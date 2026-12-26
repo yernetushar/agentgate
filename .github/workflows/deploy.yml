@@ -8,3 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker compose up -d --build
+        env:
+          CLERK_PASSWORD: ${{ secrets.CLERK_PASSWORD }}
+          MANAGER_PASSWORD: ${{ secrets.MANAGER_PASSWORD }}
+          GRAFANA_PASSWORD: ${{ secrets.GRAFANA_PASSWORD }}

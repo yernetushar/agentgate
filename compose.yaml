@@ -18,8 +18,8 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/agentgate
       SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:-localdev}
       SPRING_AI_OLLAMA_BASE_URL: http://host.docker.internal:11434
-      CLERK_PASSWORD: ${CLERK_PASSWORD:-clerk123}
-      MANAGER_PASSWORD: ${MANAGER_PASSWORD:-manager123}
+      CLERK_PASSWORD: ${CLERK_PASSWORD:?set it in .env}
+      MANAGER_PASSWORD: ${MANAGER_PASSWORD:?set it in .env}
       MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE: health,prometheus
     extra_hosts: ["host.docker.internal:host-gateway"]
     ports: ["127.0.0.1:8181:8181"]
@@ -36,7 +36,7 @@ services:
   grafana:
     image: grafana/grafana:12.1.0
     environment:
-      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-admin123}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:?set it in .env}
     volumes:
       - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
       - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro

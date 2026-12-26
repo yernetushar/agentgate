@@ -30,9 +30,10 @@ class SecurityConfig {
         return http.build();
     }
 
+    // No default passwords: the app will not start without them
     @Bean
-    UserDetailsService users(@Value("${CLERK_PASSWORD:clerk123}") String clerk,
-                             @Value("${MANAGER_PASSWORD:manager123}") String manager) {
+    UserDetailsService users(@Value("${CLERK_PASSWORD}") String clerk,
+                             @Value("${MANAGER_PASSWORD}") String manager) {
         PasswordEncoder encoder = PasswordEncoderFactories.createDelegatingPasswordEncoder();
         return new InMemoryUserDetailsManager(
             User.withUsername("clerk").password(encoder.encode(clerk)).roles("USER").build(),
