@@ -1,0 +1,46 @@
+name: agentgate
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: agentgate
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-localdev}
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d agentgate"]
+      interval: 5s
+      retries: 20
+  backend:
+    build: ./backend
+    environment:
+      SERVER_PORT: 8181
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/agentgate
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:-localdev}
+      SPRING_AI_OLLAMA_BASE_URL: http://host.docker.internal:11434
+      CLERK_PASSWORD: ${CLERK_PASSWORD:-clerk123}
+      MANAGER_PASSWORD: ${MANAGER_PASSWORD:-manager123}
+      MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE: health,prometheus
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    ports: ["127.0.0.1:8181:8181"]
+    depends_on:
+      db: { condition: service_healthy }
+  frontend:
+    build: ./frontend
+    ports: ["127.0.0.1:3000:80"]
+    depends_on: [backend]
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    volumes: ["./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+    ports: ["127.0.0.1:9090:9090"]
+  grafana:
+    image: grafana/grafana:12.1.0
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-admin123}
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports: ["127.0.0.1:3001:3000"]
+volumes:
+  pgdata:
+    name: pgdata
