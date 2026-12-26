@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/"
+             id="claims" name="claims" namespace="https://agentgate/claims">
+  <inputData id="i1" name="policyActive"><variable name="policyActive" typeRef="boolean"/></inputData>
+  <inputData id="i2" name="documentsComplete"><variable name="documentsComplete" typeRef="boolean"/></inputData>
+  <inputData id="i3" name="amount"><variable name="amount" typeRef="number"/></inputData>
+  <inputData id="i4" name="last24hTotal"><variable name="last24hTotal" typeRef="number"/></inputData>
+  <decision id="d1" name="Claim Decision">
+    <variable name="Claim Decision" typeRef="string"/>
+    <informationRequirement><requiredInput href="#i1"/></informationRequirement>
+    <informationRequirement><requiredInput href="#i2"/></informationRequirement>
+    <informationRequirement><requiredInput href="#i3"/></informationRequirement>
+    <informationRequirement><requiredInput href="#i4"/></informationRequirement>
+    <decisionTable id="t1" hitPolicy="FIRST">
+      <input id="c1"><inputExpression typeRef="boolean"><text>policyActive</text></inputExpression></input>
+      <input id="c2"><inputExpression typeRef="boolean"><text>documentsComplete</text></inputExpression></input>
+      <input id="c3"><inputExpression typeRef="number"><text>amount</text></inputExpression></input>
+      <input id="c4"><inputExpression typeRef="number"><text>amount + last24hTotal</text></inputExpression></input>
+      <output id="o1" typeRef="string"/>
+      <rule id="r1">
+        <inputEntry><text>false</text></inputEntry><inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry><inputEntry><text>-</text></inputEntry>
+        <outputEntry><text>"BLOCK"</text></outputEntry>
+      </rule>
+      <rule id="r2">
+        <inputEntry><text>-</text></inputEntry><inputEntry><text>false</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry><inputEntry><text>-</text></inputEntry>
+        <outputEntry><text>"BLOCK"</text></outputEntry>
+      </rule>
+      <rule id="r3">
+        <inputEntry><text>-</text></inputEntry><inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>&gt; 100000</text></inputEntry><inputEntry><text>-</text></inputEntry>
+        <outputEntry><text>"BLOCK"</text></outputEntry>
+      </rule>
+      <rule id="r4">
+        <inputEntry><text>-</text></inputEntry><inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry><inputEntry><text>&gt; 50000</text></inputEntry>
+        <outputEntry><text>"APPROVAL"</text></outputEntry>
+      </rule>
+      <rule id="r5">
+        <inputEntry><text>-</text></inputEntry><inputEntry><text>-</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry><inputEntry><text>-</text></inputEntry>
+        <outputEntry><text>"ALLOW"</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+</definitions>

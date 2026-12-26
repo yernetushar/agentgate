@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&family=Sora:wght@500;600&display=swap');
+:root { color-scheme: dark; --ink: #f4f1ff; --soft: #b4abd6; --night: #0c0826; --violet: #7c4dff; --lilac: #d9c2ff; --line: #ffffff1f }
+body { margin: 0; background: var(--night); color: var(--ink); font: 15px/1.5 Manrope, system-ui, sans-serif }
+#root { width: 100%; max-width: none; margin: 0; border: 0; display: block; text-align: left }
+* { box-sizing: border-box }
+.columns { position: fixed; inset: 0; display: flex; align-items: flex-end; pointer-events: none; z-index: 0 }
+.columns i { flex: 1; transform-origin: bottom; background: linear-gradient(to top, #e9ddff55, #8b5cf666 35%, transparent); animation: breathe 9s ease-in-out infinite }
+main { position: relative; z-index: 1; max-width: 1100px; margin: auto; padding: 32px 20px 64px }
+header { text-align: center }
+header b { font: 600 18px Sora, sans-serif; color: var(--lilac) }
+h1 { font: 600 clamp(32px, 5.5vw, 60px)/1.1 Sora, sans-serif; letter-spacing: -.03em; color: var(--ink); margin: 20px 0 8px }
+h2 { font: 500 18px Sora, sans-serif; color: var(--ink); margin: 0 0 14px }
+header p, .muted { color: var(--soft) }
+.flow { list-style: none; padding: 0; margin: 28px 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px }
+.flow li { border-top: 3px solid var(--line); padding-top: 10px; text-align: center; color: var(--soft) }
+.live li { animation: pulse 1.6s infinite }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 430px), 1fr)); gap: 18px; margin-bottom: 18px }
+.panel { background: #140e36e6; border: 1px solid var(--line); border-radius: 20px; padding: 22px; backdrop-filter: blur(12px) }
+.chat { display: flex; flex-direction: column; gap: 10px }
+.messages { height: 290px; overflow-y: auto }
+.messages p { width: fit-content; max-width: 85%; margin: 0 0 10px; padding: 10px 14px; border-radius: 16px 16px 16px 4px; background: #ffffff12 }
+.messages p.me { margin-left: auto; border-radius: 16px 16px 4px 16px; background: var(--violet) }
+.row { display: flex; flex-wrap: wrap; gap: 8px }
+input { flex: 1; min-width: 110px; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--line); background: #0c0826; color: var(--ink); font: inherit }
+button { padding: 10px 18px; border: 0; border-radius: 10px; background: #fff; color: #1a0f45; font: 600 14px Manrope, sans-serif; cursor: pointer }
+button:disabled { opacity: .5; cursor: wait }
+button.ghost, button.chip { background: transparent; color: var(--ink); border: 1px solid var(--line) }
+button.chip { align-self: flex-start }
+:focus-visible { outline: 2px solid var(--lilac); outline-offset: 2px }
+ul { list-style: none; padding: 0; margin: 14px 0 0; max-height: 300px; overflow-y: auto }
+ul li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 0; border-top: 1px solid var(--line) }
+em { font-style: normal; font-weight: 600; color: var(--lilac) }
+.APPROVED, .ALLOW { color: #6ee7b7 }
+.BLOCKED, .BLOCK { color: #ff8fa3 }
+.AWAITING_APPROVAL, .APPROVAL { color: #ffd27a }
+.error { color: #ff8fa3; text-align: center }
+
+/* Scrollbars that match the UI */
+html, .messages, ul { scroll-behavior: smooth }
+
+::-webkit-scrollbar { width: 8px; height: 8px }
+::-webkit-scrollbar-track { background: transparent }
+::-webkit-scrollbar-thumb { background: linear-gradient(#a78bfa, #7c4dff); border-radius: 99px }
+::-webkit-scrollbar-thumb:hover { background: #d9c2ff }
+::-webkit-scrollbar-button { display: none }
+html::-webkit-scrollbar-track { background: var(--night) }
+
+.messages, ul { padding-right: 10px; overscroll-behavior: contain }
+
+@supports not selector(::-webkit-scrollbar) {
+  * { scrollbar-width: thin; scrollbar-color: #7c4dff transparent }
+}
+@keyframes breathe { 50% { transform: scaleY(.8) } }
+@keyframes pulse { 40% { border-color: var(--lilac); color: var(--ink) } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important } }
