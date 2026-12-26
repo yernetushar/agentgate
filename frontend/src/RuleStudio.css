@@ -1,0 +1,45 @@
+:root { color-scheme: dark; --bg: #0c0826; --panel: #151038; --line: #ffffff1c; --ink: #f4f1ff; --soft: #aea5d4; --violet: #7c4dff }
+* { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: var(--violet) transparent }
+body { margin: 0; background: radial-gradient(circle at 50% 120%, #3b2386, var(--bg) 55%) fixed; color: var(--ink); font: 14px/1.5 system-ui, sans-serif }
+#root { width: 100%; max-width: none; min-height: 100vh; margin: 0; padding: 24px; border: 0; display: block; text-align: left }
+h1, h2 { margin: 0; color: var(--ink); letter-spacing: -.02em }
+h1 { font-size: 28px } h2 { font-size: 17px }
+header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 20px }
+header div { margin-right: auto } header p { margin: 0; color: var(--soft) }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px }
+.grid { overflow-x: auto }
+table { width: 100%; min-width: 900px; border-collapse: collapse }
+th { text-align: left; color: var(--soft); font-weight: 600; padding: 12px 16px; border-bottom: 1px solid var(--line) }
+td { padding: 16px; vertical-align: top; border-bottom: 1px solid var(--line) }
+code { display: block; max-width: 420px; white-space: pre-wrap; color: #d9c2ff }
+small { display: block; color: var(--soft); margin-top: 6px }
+pre { max-width: 420px; max-height: 220px; overflow: auto; font-size: 11px }
+label { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; color: var(--soft) }
+label input { width: 120px; padding: 6px 8px }
+strong { font-size: 18px; color: #6ee7b7 }
+.tag { display: block; width: fit-content; margin-top: 6px; padding: 1px 8px; border-radius: 99px; font-size: 11px; background: #ffd27a22; color: #ffd27a }
+.tag.ACTIVE { background: #6ee7b722; color: #6ee7b7 }
+input { padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit }
+button { padding: 8px 16px; border: 1px solid transparent; border-radius: 8px; background: var(--violet); color: #fff; font: 600 13px system-ui, sans-serif; cursor: pointer }
+button.ghost { background: transparent; border-color: var(--line) }
+button:disabled { opacity: .5 }
+:focus-visible { outline: 2px solid #d9c2ff; outline-offset: 2px }
+.actions button { display: block; width: 100%; margin-bottom: 8px }
+.empty { text-align: center; color: var(--soft); padding: 32px }
+.fab { position: fixed; right: 24px; bottom: 24px; width: 60px; height: 60px; border-radius: 50%; font-size: 18px; box-shadow: 0 8px 30px #7c4dff99 }
+.bot.card { position: fixed; right: 24px; bottom: 96px; width: min(380px, calc(100vw - 32px)); padding: 16px; box-shadow: 0 20px 60px #0009 }
+.messages { height: min(340px, 45vh); overflow-y: auto; margin: 12px 0 }
+.messages p { width: fit-content; max-width: 90%; white-space: pre-wrap; padding: 8px 12px; border-radius: 12px; background: #ffffff12; margin: 0 0 8px }
+.messages p.me { margin-left: auto; background: var(--violet) }
+.bot form { display: flex; gap: 8px } .bot form input { flex: 1; min-width: 0 }
+.login { display: grid; gap: 12px; max-width: 340px; margin: 18vh auto; padding: 24px }
+.bad { color: #ff8fa3 }
+
+.messages p.thinking { display: flex; align-items: center; gap: 8px }
+.thinking small { margin: 0 }
+.dots { display: inline-flex; gap: 4px }
+.dots i { width: 7px; height: 7px; border-radius: 50%; background: #d9c2ff; animation: bounce 1.2s infinite }
+.dots i:nth-child(2) { animation-delay: .15s }
+.dots i:nth-child(3) { animation-delay: .3s }
+@keyframes bounce { 0%, 60%, 100% { opacity: .3; transform: none } 30% { opacity: 1; transform: translateY(-5px) } }
+@media (prefers-reduced-motion: reduce) { .dots i { animation: none } }

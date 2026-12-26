@@ -3,7 +3,7 @@ import './App.css'
 
 const money = n => '₹' + Number(n).toLocaleString('en-IN')
 const label = { PENDING: 'Pending', APPROVED: 'Approved', BLOCKED: 'Blocked', AWAITING_APPROVAL: 'Needs manager' }
-const steps = ['Your request', 'AI agent', 'DMN gate', 'Audited result']
+
 
 export default function App() {
   const [claims, setClaims] = useState([])
@@ -75,10 +75,6 @@ export default function App() {
           <h1>AI proposes. Your rules decide.</h1>
           <p>{count('APPROVED')} approved, {count('AWAITING_APPROVAL')} waiting for a manager, {count('BLOCKED')} blocked</p>
         </header>
-
-        <ol className={busy ? 'flow live' : 'flow'}>
-          {steps.map((s, i) => <li key={s} style={{ animationDelay: `${i * 0.4}s` }}>{s}</li>)}
-        </ol>
         {error && <p className="error">{error}</p>}
 
         <div className="grid">
